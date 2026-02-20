@@ -1,10 +1,14 @@
 package nationalize;
 
 import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
+
 import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
+
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+@lombok.Data
 public class Nationality {
 
     private long count;
@@ -13,71 +17,17 @@ public class Nationality {
     @SerializedName("country")
     private List<Country> countries;
 
-    public Nationality(long count, String name, List<Country> countries) {
-        this.count = count;
-        this.name = name;
-        this.countries = countries;
-    }
 
-    public long getCount() {
-        return count;
-    }
-
-    public void setCount(long count) {
-        this.count = count;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public List<Country> getCountries() {
-        return countries;
-    }
-
-    public void setCountries(List<Country> countries) {
-        this.countries = countries;
-    }
-
-    // ✅ Added toString() for Nationality
-    @Override
-    public String toString() {
-        return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-    }
-
+    @lombok.Data
     public static class Country {
 
         private String countryId;
         private float probability;
 
-        public Country(String countryId, float probability) {
-            this.countryId = countryId;
-            this.probability = probability;
+
         }
 
-        @Override
-        public String toString() {
-            return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-        }
-
-        public String getCountryId() {
-            return countryId;
-        }
-
-        public void setCountryId(String countryId) {
-            this.countryId = countryId;
-        }
-
-        public float getProbability() {
-            return probability;
-        }
-
-        public void setProbability(float probability) {
-            this.probability = probability;
-        }
+    //we are missing a tostring method to print the argument on the command line. the task in lab 1 is to add it as follows
     }
-}
+
+
