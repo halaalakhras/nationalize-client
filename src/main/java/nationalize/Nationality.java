@@ -1,8 +1,11 @@
 package nationalize;
 
 import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
+
 import org.apache.commons.lang3.builder.ReflectionToStringBuilder;
+
 import org.apache.commons.lang3.builder.ToStringStyle;
 
 public class Nationality {
@@ -17,7 +20,10 @@ public class Nationality {
         this.count = count;
         this.name = name;
         this.countries = countries;
+
+
     }
+
 
     public long getCount() {
         return count;
@@ -43,11 +49,7 @@ public class Nationality {
         this.countries = countries;
     }
 
-    // ✅ Added toString() for Nationality
-    @Override
-    public String toString() {
-        return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
-    }
+
 
     public static class Country {
 
@@ -57,13 +59,12 @@ public class Nationality {
         public Country(String countryId, float probability) {
             this.countryId = countryId;
             this.probability = probability;
+        
         }
-
         @Override
         public String toString() {
             return ReflectionToStringBuilder.toString(this, ToStringStyle.NO_CLASS_NAME_STYLE);
         }
-
         public String getCountryId() {
             return countryId;
         }
@@ -79,5 +80,7 @@ public class Nationality {
         public void setProbability(float probability) {
             this.probability = probability;
         }
+    //we are missing a tostring method to print the argument on the command line. the task in lab 1 is to add it as follows
     }
+
 }
